@@ -1,0 +1,21 @@
+Welcome to the WaveletTransformation wiki!
+📑 Table of Contents
+Week 1: Mathematical Preliminaries
+
+Week 2: Introduction to Continuous Wavelet Transform (CWT)
+
+Week 3: Properties of the Continuous Wavelet Transform
+
+Week 4: Discrete Wavelet Transform (DWT) Basics
+
+Week 5: Multiresolution Analysis (MRA)
+
+Week 6: Filter Banks & Fast Wavelet Algorithms
+
+Week 7: Wavelet Packets & Lifting Scheme
+
+Week 8: Signal Denoising & Compression
+
+Week 9: 2D Wavelets & Image Processing
+
+Week 10: Advanced Topics & Research Frontiers
