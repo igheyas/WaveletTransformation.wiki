@@ -1,6 +1,8 @@
 Welcome to the WaveletTransformation wiki!
+
 📑 Table of Contents
-Week 1: Mathematical Preliminaries
+
+[Week 1: Mathematical Preliminaries](https://github.com/igheyas/WaveletTransformation/wiki/Module1)
 
 Week 2: Introduction to Continuous Wavelet Transform (CWT)
 
