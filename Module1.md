@@ -1,4 +1,4 @@
 📋 Week 1: Mathematical Preliminaries
 📝 Outline
 1. [Function Spaces](https://github.com/igheyas/WaveletTransformation/wiki/Function-Spaces)
-2. [Inner Product & Orthonormal Bases]()
+2. [Inner Product & Orthonormal Bases](https://github.com/igheyas/WaveletTransformation/wiki/Orthonormal-basis)
