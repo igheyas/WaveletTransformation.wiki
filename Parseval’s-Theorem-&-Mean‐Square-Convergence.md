@@ -34,3 +34,15 @@ Even if a few individual time points don’t match perfectly
 3. Energy Preservation in CWT
 <img width="1090" height="404" alt="image" src="https://github.com/user-attachments/assets/b9d4df1c-e388-47a4-9531-f1164aa0ff12" />
 <img width="1548" height="574" alt="image" src="https://github.com/user-attachments/assets/f14d5e26-0868-4b66-8c3c-31f7f08e0a8e" />
+<img width="1640" height="782" alt="image" src="https://github.com/user-attachments/assets/983be5d4-abfc-4e5b-a30a-a83d8d125db2" />
+<img width="1826" height="902" alt="image" src="https://github.com/user-attachments/assets/dc87bd3b-0db6-4eff-89aa-17dfe35277a9" />
+<img width="1700" height="392" alt="image" src="https://github.com/user-attachments/assets/01f1ade4-1f4c-4001-9ae4-1236e5d0664e" />
+
+# Wavelet Coefficient
+<img width="1684" height="740" alt="image" src="https://github.com/user-attachments/assets/d1f1bd7a-1adc-4b5e-9d03-711d5025714e" />
+<img width="1764" height="738" alt="image" src="https://github.com/user-attachments/assets/62601285-977d-4f92-bf01-01026e66d068" />
+<img width="1880" height="998" alt="image" src="https://github.com/user-attachments/assets/1a8062c5-7ec8-45bf-92e0-4c50e8eded45" />
+<img width="1656" height="800" alt="image" src="https://github.com/user-attachments/assets/9cb48bff-441f-46bf-a661-2e55d8ee8a65" />
+<img width="1612" height="210" alt="image" src="https://github.com/user-attachments/assets/15132497-efeb-453e-b923-f14dd1598162" />
+<img width="1758" height="550" alt="image" src="https://github.com/user-attachments/assets/97e7c8be-bada-49e8-a7e7-506f7ac0c480" />
+<img width="1798" height="680" alt="image" src="https://github.com/user-attachments/assets/1385e108-0bd1-43f6-8d96-6d2c08176780" />
