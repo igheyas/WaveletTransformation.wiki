@@ -22,3 +22,113 @@
 <img width="1682" height="246" alt="image" src="https://github.com/user-attachments/assets/20e38896-a377-49e4-b409-ecd75f451466" />
 <img width="1590" height="406" alt="image" src="https://github.com/user-attachments/assets/3a96a0bb-c791-4787-9b32-e5c2bc348403" />
 <img width="1574" height="294" alt="image" src="https://github.com/user-attachments/assets/1df22c37-6672-4627-af6f-7b8bb86f1255" />
+
+
+# Python Code
+
+## Step1: List your installed continuous wavelets:
+
+```python
+import pywt
+print(pywt.wavelist(kind='continuous'))
+
+```
+
+```python
+# wavelet_experiment.py
+
+import numpy as np
+import matplotlib.pyplot as plt
+import pywt
+from scipy.signal import chirp
+
+# 1. Generate a toy non‐stationary signal: a linear chirp + noise
+fs = 1000               # sampling frequency (Hz)
+T  = 1.0                # duration (seconds)
+t  = np.linspace(0, T, int(fs * T), endpoint=False)
+signal = chirp(t, f0=20, f1=200, t1=T, method='linear') \
+         + 0.3 * np.random.randn(len(t))
+
+# 2. Choose scales and wavelets for CWT
+scales   = np.arange(1, 128)
+wavelets = ['morl', 'mexh', 'gaus1', 'cgau1']   # replaced 'paul1' with 'cgau1'
+
+# 3. Compute and plot the scalogram for each wavelet
+for wname in wavelets:
+    coefs, freqs = pywt.cwt(signal, scales, wname, sampling_period=1/fs)
+
+    plt.figure(figsize=(10, 4))
+    plt.imshow(
+        np.abs(coefs),
+        extent=[t[0], t[-1], scales[-1], scales[0]],
+        cmap='jet',
+        aspect='auto'
+    )
+    plt.title(f'CWT Scalogram – {wname}')
+    plt.xlabel('Time [s]')
+    plt.ylabel('Scale')
+    plt.tight_layout()
+    plt.show()
+
+```
+<img width="2068" height="782" alt="image" src="https://github.com/user-attachments/assets/3068cba9-be24-43ba-8a0c-93a74d0dc2f1" />
+<img width="2024" height="800" alt="image" src="https://github.com/user-attachments/assets/a2be87b5-a659-4b30-82d0-8d9a980866e4" />
+<img width="2100" height="802" alt="image" src="https://github.com/user-attachments/assets/033ce768-897b-4e0b-8389-9f6423675f1d" />
+<img width="2138" height="818" alt="image" src="https://github.com/user-attachments/assets/946862fc-a882-4eb1-b4cf-8416a6cf6e9c" />
+
+<img width="1316" height="740" alt="image" src="https://github.com/user-attachments/assets/5af0e709-9f5f-4b19-93af-90bcba80a379" />
+<img width="1354" height="756" alt="image" src="https://github.com/user-attachments/assets/c7df5b45-cf38-4b53-be75-8842c512b826" />
+<img width="888" height="874" alt="image" src="https://github.com/user-attachments/assets/6a0cf4c8-447c-4ac0-99fb-ca9dcf62b6e5" />
+<img width="1016" height="608" alt="image" src="https://github.com/user-attachments/assets/2e780dc0-5b01-43cd-943f-a078de996727" />
+<img width="1112" height="698" alt="image" src="https://github.com/user-attachments/assets/67e53d77-acf6-4f83-bf55-8853f5e9fe8d" />
+
+---
+
+```python
+# signal is 1-D
+length = signal.shape[0]
+# or simply
+length = len(signal)
+
+print(f"signal length = {length}")
+
+```
+## Output
+<img width="424" height="82" alt="image" src="https://github.com/user-attachments/assets/79068369-36d9-4a0a-a8e8-b4f67ab80fbd" />
+
+```python
+# Assuming `coefs` is a 2D NumPy array:
+import numpy as np
+
+# Example: coefs = np.random.randn(127, 1000)
+
+# Get its shape
+rows, cols = coefs.shape
+
+print(f"Number of rows:    {rows}")
+print(f"Number of columns: {cols}")
+
+# Or in one line:
+print(f"coefs has shape {coefs.shape[0]}×{coefs.shape[1]} (rows×columns)")
+
+```
+## Output
+<img width="660" height="150" alt="image" src="https://github.com/user-attachments/assets/67f01061-24f9-47e8-adaf-67b3aa0d3077" />
+
+<img width="1268" height="924" alt="image" src="https://github.com/user-attachments/assets/5f379370-5f07-4e1f-a75c-a6d37bada236" />
+<img width="1744" height="900" alt="image" src="https://github.com/user-attachments/assets/eac51270-0997-4ffd-a57d-33dd4337166c" />
+
+```python
+# signal is 1-D
+length = signal.shape[0]
+# or simply
+length = len(signal)
+length1 = len(freqs)
+length2 = len(t)
+
+print(f"signal length = {length}")
+print(f"freqs length = {length1}")
+print(f"t length = {length2}")
+```
+## Output
+<img width="462" height="138" alt="image" src="https://github.com/user-attachments/assets/09219141-5500-4ca3-8d75-3f7f463402df" />
