@@ -8,7 +8,7 @@ Welcome to the WaveletTransformation wiki!
 
 [Week 3: Properties of the Continuous Wavelet Transform](https://github.com/igheyas/WaveletTransformation/wiki/Module-3-Wavelet)
 
-Week 4: Discrete Wavelet Transform (DWT) Basics
+[Week 4: Discrete Wavelet Transform (DWT) Basics](https://github.com/igheyas/WaveletTransformation/wiki/Module-4%E2%80%90Discrete-Wavelet)
 
 Week 5: Multiresolution Analysis (MRA)
 
