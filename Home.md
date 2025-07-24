@@ -12,7 +12,7 @@ Welcome to the WaveletTransformation wiki!
 
 [Week 5: Multiresolution Analysis (MRA)](https://github.com/igheyas/WaveletTransformation/wiki/Module-5-Multiresolution-Analysis)
 
-Week 6: Filter Banks & Fast Wavelet Algorithms
+[Week 6: Filter Banks & Fast Wavelet Algorithms]()
 
 Week 7: Wavelet Packets & Lifting Scheme
 
