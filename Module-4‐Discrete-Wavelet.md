@@ -199,3 +199,39 @@ print(f"Reconstruction SNR: {snr:.2f} dB")
 
 <img width="1594" height="374" alt="image" src="https://github.com/user-attachments/assets/0a94e36b-d416-427d-bf06-a940d7db1c59" />
 
+# total number of coefficients
+
+```python
+import pywt
+import numpy as np
+
+# --- assume you already have `signal` defined, e.g.: ---
+# fs = 1000
+# T  = 1.0
+# t  = np.linspace(0, T, int(fs*T), endpoint=False)
+# signal = np.sin(2*np.pi*50*t)  # example signal
+
+# 1) Perform a multilevel DWT
+wavelet = 'db4'
+max_level = pywt.dwt_max_level(len(signal), pywt.Wavelet(wavelet).dec_len)
+level = min(4, max_level)
+coeffs = pywt.wavedec(signal, wavelet, mode='periodization', level=level)
+
+# 2) Print how many coefficient arrays we got
+print(f"Number of coefficient arrays (approx + details): {len(coeffs)}\n")
+
+# 3) Print the shape (size) of each array
+# coeffs[0] = approximation at the last level
+# coeffs[1:] = detail coefficients from last->first level
+print(f"Approximation  cA (level {level}) shape: {coeffs[0].shape}")
+for j, cD in enumerate(coeffs[1:], start=1):
+    print(f"Detail coeffs d{level-j+1} (level {level-j+1}) shape: {cD.shape}")
+
+# If you also want the total number of coefficients:
+total_coeffs = sum(c.size for c in coeffs)
+print(f"\nTotal number of DWT coefficients: {total_coeffs}")
+
+```
+### Output
+<img width="888" height="334" alt="image" src="https://github.com/user-attachments/assets/30dab75a-5d55-46d5-8d0f-cf976c8656f1" />
+
