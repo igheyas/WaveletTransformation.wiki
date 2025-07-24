@@ -132,3 +132,46 @@ print(f"t length = {length2}")
 ```
 ## Output
 <img width="462" height="138" alt="image" src="https://github.com/user-attachments/assets/09219141-5500-4ca3-8d75-3f7f463402df" />
+
+---
+# Change the scale
+
+```python
+# wavelet_experiment.py
+
+import numpy as np
+import matplotlib.pyplot as plt
+import pywt
+from scipy.signal import chirp
+
+# 1. Generate a toy non‐stationary signal: a linear chirp + noise
+fs = 1000               # sampling frequency (Hz)
+T  = 1.0                # duration (seconds)
+t  = np.linspace(0, T, int(fs * T), endpoint=False)
+signal = chirp(t, f0=20, f1=200, t1=T, method='linear') \
+         + 0.3 * np.random.randn(len(t))
+
+# 2. Choose scales and wavelets for CWT
+scales   = np.arange(1, 228)
+wavelets = ['morl', 'mexh', 'gaus1', 'cgau1']   # replaced 'paul1' with 'cgau1'
+
+# 3. Compute and plot the scalogram for each wavelet
+for wname in wavelets:
+    coefs, freqs = pywt.cwt(signal, scales, wname, sampling_period=1/fs)
+
+    plt.figure(figsize=(10, 4))
+    plt.imshow(
+        np.abs(coefs),
+        extent=[t[0], t[-1], scales[-1], scales[0]],
+        cmap='jet',
+        aspect='auto'
+    )
+    plt.title(f'CWT Scalogram – {wname}')
+    plt.xlabel('Time [s]')
+    plt.ylabel('Scale')
+    plt.tight_layout()
+    plt.show()
+```
+
+<img width="1042" height="544" alt="image" src="https://github.com/user-attachments/assets/7bc0f933-d440-4ae9-9ac5-a2330569a093" />
+<img width="1194" height="754" alt="image" src="https://github.com/user-attachments/assets/a606357a-248c-45be-8b13-e268f4ee3998" />
