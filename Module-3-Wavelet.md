@@ -43,7 +43,8 @@ Exercises
 # Scalogram Vs Spectrogram
 <img width="1598" height="630" alt="image" src="https://github.com/user-attachments/assets/53a2d375-acef-4bb4-a594-747b8711cfb6" />
 <img width="1658" height="1088" alt="image" src="https://github.com/user-attachments/assets/20021278-ec6f-4a5e-aa13-8e9c340d3287" />
-## Key takeaway
+
+# Key takeaway
 - Scalogram ≠ Spectrogram, though both show when and at what “frequency-like” band energy occurs.
 
 - Scalograms use wavelets to give a zoomed-in view at high frequencies (good time detail) and a zoomed-out view at low frequencies (good frequency detail).
