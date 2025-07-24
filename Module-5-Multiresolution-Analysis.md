@@ -23,3 +23,5 @@ Exercises
 <img width="1558" height="534" alt="image" src="https://github.com/user-attachments/assets/9713b3f3-d701-433f-8a21-eedbe4c77277" />
 <img width="1672" height="654" alt="image" src="https://github.com/user-attachments/assets/836efd84-27ad-429e-afac-feb919827b44" />
 <img width="1714" height="938" alt="image" src="https://github.com/user-attachments/assets/9bac7119-4acf-43e2-b0f3-ed3c2bdc21cf" />
+<img width="1780" height="918" alt="image" src="https://github.com/user-attachments/assets/0dcbc016-a87a-4bfc-b4ab-7f265d57192b" />
+<img width="1670" height="714" alt="image" src="https://github.com/user-attachments/assets/cd759c21-ffa9-4947-88a1-a719b2a7f7b1" />
