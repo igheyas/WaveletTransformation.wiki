@@ -10,7 +10,7 @@ Welcome to the WaveletTransformation wiki!
 
 [Week 4: Discrete Wavelet Transform (DWT) Basics](https://github.com/igheyas/WaveletTransformation/wiki/Module-4%E2%80%90Discrete-Wavelet)
 
-Week 5: Multiresolution Analysis (MRA)
+[Week 5: Multiresolution Analysis (MRA)](https://github.com/igheyas/WaveletTransformation/wiki/Module-5-Multiresolution-Analysis)
 
 Week 6: Filter Banks & Fast Wavelet Algorithms
 
