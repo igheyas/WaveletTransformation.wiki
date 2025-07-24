@@ -34,3 +34,27 @@ f_rec = pywt.idwt(cA, cD, 'haar')
 
 ```
 <img width="1476" height="888" alt="image" src="https://github.com/user-attachments/assets/c07f3d1e-fb13-4f17-baf8-988c0f225756" />
+
+# Dyadic Sampling
+<img width="1740" height="802" alt="image" src="https://github.com/user-attachments/assets/40179db5-9ded-4a2f-96d9-5494409a6911" />
+<img width="1420" height="610" alt="image" src="https://github.com/user-attachments/assets/ea6b8899-9787-45d2-aa95-c0bbc53fb1a4" />
+<img width="1280" height="440" alt="image" src="https://github.com/user-attachments/assets/7c9f1057-63a8-4882-8923-d3e64fb48fb4" />
+<img width="1682" height="594" alt="image" src="https://github.com/user-attachments/assets/f59f2480-8221-40ed-abf7-5cc39d00d170" />
+
+##### Here’s a quick snippet using PyWavelets to list all built-in discrete wavelets:
+
+```python
+import pywt
+
+# 1. Simple list of all discrete wavelet names
+discrete_wavs = pywt.wavelist(kind='discrete')
+print("Available discrete wavelets:\n", discrete_wavs)
+
+# 2. (Optional) Group them by family
+print("\nWavelets by family:")
+for fam in pywt.families():
+    names = pywt.wavelist(family=fam, kind='discrete')
+    print(f"  {fam:6s}: {names}")
+```
+## Output
+<img width="2252" height="1116" alt="image" src="https://github.com/user-attachments/assets/3fb243db-e9b8-4559-ab4a-20de047de6ed" />
