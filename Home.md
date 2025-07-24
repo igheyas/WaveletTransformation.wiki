@@ -4,7 +4,7 @@ Welcome to the WaveletTransformation wiki!
 
 [Week 1: Mathematical Preliminaries](https://github.com/igheyas/WaveletTransformation/wiki/Module1)
 
-Week 2: Introduction to Continuous Wavelet Transform (CWT)
+[Week 2: Introduction to Continuous Wavelet Transform (CWT)](https://github.com/igheyas/WaveletTransformation/wiki/Module2-Wavelet)
 
 Week 3: Properties of the Continuous Wavelet Transform
 
