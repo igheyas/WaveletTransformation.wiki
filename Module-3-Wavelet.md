@@ -39,3 +39,13 @@ Exercises
 <img width="1650" height="740" alt="image" src="https://github.com/user-attachments/assets/9c1b0c88-c545-4987-8d55-12f82b50b488" />
 <img width="1382" height="728" alt="image" src="https://github.com/user-attachments/assets/0a695935-79bb-4769-ad74-85c6fb6a6098" />
 <img width="1710" height="482" alt="image" src="https://github.com/user-attachments/assets/ac05da3c-76bb-4a66-9ae3-6d3f2bb22000" />
+
+# Scalogram Vs Spectrogram
+<img width="1598" height="630" alt="image" src="https://github.com/user-attachments/assets/53a2d375-acef-4bb4-a594-747b8711cfb6" />
+<img width="1658" height="1088" alt="image" src="https://github.com/user-attachments/assets/20021278-ec6f-4a5e-aa13-8e9c340d3287" />
+## Key takeaway
+- Scalogram ≠ Spectrogram, though both show when and at what “frequency-like” band energy occurs.
+
+- Scalograms use wavelets to give a zoomed-in view at high frequencies (good time detail) and a zoomed-out view at low frequencies (good frequency detail).
+
+- Spectrograms slice the signal into equal-length windows, giving constant resolution everywhere.
