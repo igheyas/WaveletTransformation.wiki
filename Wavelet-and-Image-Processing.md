@@ -105,3 +105,5 @@ plt.show()
 # Output:
 <img width="1746" height="868" alt="image" src="https://github.com/user-attachments/assets/21f711f2-e4b7-4539-84f4-3e7481de9a3c" />
 <img width="1802" height="916" alt="image" src="https://github.com/user-attachments/assets/c115dd87-ed78-4bb4-8f0c-71f9540fa7c9" />
+
+[Future Work](https://github.com/igheyas/WaveletTransformation/wiki/Future-work)
