@@ -20,4 +20,6 @@ Welcome to the WaveletTransformation wiki!
 
 [Week 9: 2D Wavelets & Image Processing](https://github.com/igheyas/WaveletTransformation/wiki/Wavelet-and-Image-Processing)
 
+[Scattering Networks](https://github.com/igheyas/WaveletTransformation/wiki/Scattering-Networks)
+
 Week 10: Advanced Topics & Research Frontiers
