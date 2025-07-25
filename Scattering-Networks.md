@@ -44,7 +44,7 @@ Example: If layer 1 has 5 outputs (from your hypothetical filters), layer 2 woul
 
 No family switching (e.g., coif1 → coif2) or mixing—the consistency ensures mathematical guarantees like stability and invariance. 
 
-2 sources
+
 
 "Higher order" in scattering refers to the depth (e.g., order-2 scattering means two layers of wavelets), not wavelet complexity. Deeper layers just keep scattering previous outputs.
 
@@ -52,7 +52,7 @@ No family switching (e.g., coif1 → coif2) or mixing—the consistency ensures 
 This builds a tree-like structure of coefficients (called "scattering paths"), where each path represents a sequence of scales/orientations.
 Most practical networks stop at 2-3 layers (deeper ones get computationally heavy and lose little energy). 
 
-2 sources
+
 
 No automatic "higher order wavelets from the same family"—the mother wavelet stays fixed. If you want more detail capture, you adjust scales/orientations, not switch to db3 or sym4.
 
@@ -117,4 +117,52 @@ Averaging → smooths out noise and small shifts
 <img width="1238" height="752" alt="image" src="https://github.com/user-attachments/assets/be3e50ba-e37f-4c89-98a6-e9aefe4689ba" />
 <img width="1604" height="1006" alt="image" src="https://github.com/user-attachments/assets/840d0337-e10a-4662-be00-cb0fa9cca0c5" />
 <img width="1166" height="544" alt="image" src="https://github.com/user-attachments/assets/d79863b5-1192-4817-8aa7-0fa90c3800b2" />
+
+🔁 Why is Scattering Network:
+✅ Translation-invariant?
+That means:
+
+If you shift the input a little (like slide a signal left or right), the output barely changes.
+
+Why?
+
+The wavelet modulus removes phase info (location)
+
+The averaging step smooths over small shifts
+
+🧠 So it doesn't care exactly where a feature happens — just that it happens.
+
+✅ Stable to deformation?
+Deformation = a small warp or stretch in the signal
+
+Example:
+
+Original: [1, 2, 3, 4, 5]
+
+Warped: [1, 2.2, 3, 4.2, 5]
+
+Still mostly the same — but slightly “bent.”
+
+🧠 The scattering transform is Lipschitz continuous to these small changes —
+meaning output changes gently when input is gently warped.
+
+❓ Is there any trainable fully connected layer like in CNNs?
+Nope! ❌
+
+Everything in a scattering network is fixed:
+wavelets, filters, pooling — all hand-designed
+
+No learning, no weights to train
+
+That’s why:
+
+It's interpretable ✔️
+
+Doesn’t need training data ✔️
+
+Works well with small datasets ✔️
+
+But:
+
+You can still use scattering features as input to a classifier like a trained neural net or SVM!
 
