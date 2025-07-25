@@ -170,3 +170,16 @@ Gives you a highly efficient and adaptive signal representation
 🧾 In plain words:
 The algorithm automatically picks the best “blocks” of the wavelet tree to represent the signal — using fewer pieces but keeping the important stuff.
 
+ Let’s go step by step and look at some common cost functions used in best-basis selection — and explain every symbol clearly. 🧠✨
+
+🎯 Goal of a cost function:
+We want to assign a number (cost) to each node —
+lower cost means "better" for keeping in the final wavelet packet basis.
+
+📏 Common Cost Functions:
+
+<img width="1194" height="684" alt="image" src="https://github.com/user-attachments/assets/6c43032b-6bd9-481d-a092-16b7023c58c6" />
+
+<img width="1414" height="766" alt="image" src="https://github.com/user-attachments/assets/389c71cb-8a00-4603-9ded-28a84ee5e1c6" />
+<img width="1350" height="522" alt="image" src="https://github.com/user-attachments/assets/40240496-d6a7-4702-8db3-919b62cfee92" />
+<img width="1474" height="630" alt="image" src="https://github.com/user-attachments/assets/9d611e6b-d959-419e-9f9b-31c3c5f25fc5" />
