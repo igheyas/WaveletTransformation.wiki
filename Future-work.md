@@ -257,43 +257,59 @@ model.fit(X_wave[None], y[None], epochs=10)
 
 ```
 
-```python
-import numpy as np
-import pywt
-from tensorflow.keras import layers, models
-
-def make_wavelet_channels(img, wavelet='db1', levels=2):
-    # img: H×W grayscale float32 array
-    coeffs = pywt.wavedec2(img, wavelet, level=levels, mode='periodization')
-    cA, details = coeffs[0], coeffs[1:]
-    # collect channels
-    chs = [cA]
-    for (cH, cV, cD) in details:
-        chs += [cH, cV, cD]
-    # resize all bands to the same H×W via up/down‐sampling
-    chs_up = [pywt.resize(c, img.shape) if c.shape!=img.shape else c
-              for c in chs]
-    return np.stack(chs_up, axis=-1)  # shape (H,W,1+3*levels)
-
-# load a single image I of shape (H,W)
-X_wave = make_wavelet_channels(I, wavelet='db2', levels=2)
-
-# build a simple CNN that ingests 7 channels (1 + 3*2)
-model = models.Sequential([
-    layers.Input((H, W, X_wave.shape[-1])),
-    layers.Conv2D(32, 3, activation='relu'),
-    layers.MaxPool2D(),
-    layers.Conv2D(64, 3, activation='relu'),
-    layers.GlobalAvgPool2D(),
-    layers.Dense(num_classes, activation='softmax')
-])
-
-# compile & train as usual
-model.compile('adam', 'sparse_categorical_crossentropy', ['accuracy'])
-model.fit(X_wave[None], y[None], epochs=10)
-
-
-```
 
 2. Use fixed wavelet filters in the first convolutional layer
 You can initialize the first Conv2D layer’s kernels to be 2D wavelet filters (e.g. Haar, Daubechies) and then freeze them:
+
+```python
+import numpy as np
+from tensorflow.keras import layers, models, initializers
+
+# Example: 2×2 Haar filters
+haar_ll = np.array([[1,1],[1,1]])/2
+haar_lh = np.array([[1,1],[-1,-1]])/2
+haar_hl = np.array([[1,-1],[1,-1]])/2
+haar_hh = np.array([[1,-1],[-1,1]])/2
+
+kernels = np.stack([haar_ll, haar_lh, haar_hl, haar_hh], axis=-1)  
+# shape (2,2, in_channels=1, out_channels=4)
+kernels = kernels.reshape(2,2,1,4).astype('float32')
+
+model = models.Sequential([
+    layers.Input((H, W, 1)),
+    layers.Conv2D(
+        filters=4,
+        kernel_size=2,
+        padding='same',
+        use_bias=False,
+        kernel_initializer=initializers.Constant(kernels),
+        trainable=False  # keep them fixed
+    ),
+    # ... follow with your usual trainable Conv/Pooling etc.
+])
+
+```
+Those four feature‐maps (LL, LH, HL, HH) now become your “learned” first‐layer activations—except they’re fixed wavelets.
+
+3. Wavelet Scattering Networks
+A scattering network is essentially a cascade of fixed wavelet–modulus–averaging transforms that feeds into a small learned network. It’s been shown to give translation‐ and deformation‐stable features that combine well with a shallow CNN head.
+
+See Mallat’s Scattering Networks
+
+kymatio Python library provides ready‐to‐use scattering layers.
+
+Summary
+Preprocessing: compute DWT subbands → stack as multi‐channel input.
+
+Architectural: bake wavelet filters directly into the first Conv layer.
+
+Advanced: use a scattering transform (fixed wavelet + modulus + pooling) as your feature extractor.
+
+All of these effectively use wavelets as feature maps inside a CNN.
+
+
+
+
+
+
+
