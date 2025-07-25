@@ -14,7 +14,7 @@ Welcome to the WaveletTransformation wiki!
 
 [Week 6: Filter Banks & Fast Wavelet Algorithms](https://github.com/igheyas/WaveletTransformation/wiki/Module-6-Filter-bank)
 
-Week 7: Wavelet Packets & Lifting Scheme
+[Week 7: Wavelet Packets & Lifting Scheme](https://github.com/igheyas/WaveletTransformation/wiki/Module-7-Wavelet-Packet)
 
 Week 8: Signal Denoising & Compression
 
