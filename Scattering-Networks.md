@@ -166,3 +166,66 @@ But:
 
 You can still use scattering features as input to a classifier like a trained neural net or SVM!
 
+💯 Yes — exactly right!
+
+✅ Scattering networks are used for:
+🎯 Feature extraction
+They turn raw signals or images into rich, stable, structured features.
+
+🧠 Why use scattering features?
+They’re robust to noise, shifts, and small warps
+
+They work without training
+
+They're interpretable and mathematically grounded
+
+Great when you have limited data or need explainability
+
+📦 What happens after feature extraction?
+You can feed scattering features into:
+
+🎯 SVMs
+
+🧠 Fully connected neural networks
+
+🤖 Decision trees or other classifiers
+
+So it’s like:
+
+```text
+Signal or image → Scattering network → Feature vector → Classifier
+
+```
+
+🔬 Used in:
+- Image classification
+
+- Texture recognition
+
+- Audio signal processing
+
+- EEG or biomedical signals
+
+- Any task needing stable, meaningful features
+
+---
+<img width="1288" height="976" alt="image" src="https://github.com/user-attachments/assets/10fc56ea-ee19-4630-ab3b-924a05056b42" />
+
+<img width="1518" height="586" alt="image" src="https://github.com/user-attachments/assets/8e51ba19-7584-4a55-bc74-657eb8229c0b" />
+
+💡 So yes:
+✅ All filters are translations and dilations (scales) of one wavelet
+
+No learning. Just wavelet math.
+That’s why the system is structured, stable, and interpretable.
+
+---
+<img width="1982" height="1058" alt="image" src="https://github.com/user-attachments/assets/56c81f85-04df-460a-ac66-833df55a4acb" />
+<img width="1200" height="864" alt="image" src="https://github.com/user-attachments/assets/26ae0764-0c15-4ea1-acb9-8ce7beb0b0d1" />
+<img width="1642" height="698" alt="image" src="https://github.com/user-attachments/assets/7c9249c4-ea8b-424a-bb7b-426c5498f8c7" />
+<img width="1278" height="836" alt="image" src="https://github.com/user-attachments/assets/0dc80cb5-9a0b-4482-9387-76beae8d5968" />
+<img width="1448" height="744" alt="image" src="https://github.com/user-attachments/assets/0a9d507a-1cf8-4a06-8a9a-e300f19fba47" />
+<img width="1548" height="968" alt="image" src="https://github.com/user-attachments/assets/996ed824-4288-450e-9b29-555cfa23ee47" />
+
+### Most scattering networks use 2 layers.
+It’s a good trade-off: deep enough for rich info, still fast and stable.
