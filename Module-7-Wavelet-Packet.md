@@ -132,3 +132,41 @@ This gives:
 - A shorter version of the details (high)
 
 - And we repeat the process on each part!
+
+---
+Let’s explain the Best-Basis Selection in wavelet packets in simple, clear steps. 🌳✨
+
+🎯 What’s the problem?
+In a wavelet packet tree, we get lots of nodes (lots of time-frequency components).
+
+But:
+
+Not all nodes are equally useful!
+Some contain very little signal, others are noisy or redundant.
+
+💡 What’s the goal?
+Choose the best set of nodes (a “basis”) to represent the signal efficiently.
+
+We want the fewest pieces with the most important information.
+
+🧠 What does the algorithm do?
+This is called the Coifman–Wickerhauser Best-Basis Algorithm.
+Here’s how it works, step by step:
+
+<img width="1288" height="560" alt="image" src="https://github.com/user-attachments/assets/ee35ae96-9b82-4a25-9e40-e210ecca13fa" />
+<img width="1412" height="582" alt="image" src="https://github.com/user-attachments/assets/2d062c38-88ae-4e3d-9e30-13fd6911c313" />
+
+<img width="1130" height="408" alt="image" src="https://github.com/user-attachments/assets/38626f11-c8bc-4a80-8ad3-0dd3d74d02b9" />
+
+🌳 What do we get?
+A pruned wavelet packet tree — a best-basis — that:
+
+Minimizes some cost (like entropy or energy)
+
+Keeps only the most informative nodes
+
+Gives you a highly efficient and adaptive signal representation
+
+🧾 In plain words:
+The algorithm automatically picks the best “blocks” of the wavelet tree to represent the signal — using fewer pieces but keeping the important stuff.
+
