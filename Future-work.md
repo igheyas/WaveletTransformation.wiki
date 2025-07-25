@@ -144,4 +144,23 @@ print("2D low‑pass kernel shape:", filt2d.shape)
 
 
 
+<img width="980" height="628" alt="image" src="https://github.com/user-attachments/assets/5564e7c2-ab3c-4ec6-ba13-a6ee31f03e1e" />
+
+<img width="948" height="1004" alt="image" src="https://github.com/user-attachments/assets/f4c48371-b5db-4cd7-90f6-5654d389aa0e" />
+<img width="1370" height="858" alt="image" src="https://github.com/user-attachments/assets/df6a3ce0-3044-4e36-8dba-6fb30d58adc7" />
+<img width="1500" height="232" alt="image" src="https://github.com/user-attachments/assets/34aec17b-5590-49f6-b6aa-f386ff6a6602" />
+<img width="1582" height="1032" alt="image" src="https://github.com/user-attachments/assets/d7888c28-2e92-45c2-923a-a8f6ba8d181c" />
+<img width="1356" height="952" alt="image" src="https://github.com/user-attachments/assets/149d6bec-45b5-4656-aae2-0bbca8b58210" />
+
+### Summary
+
+- You fetch the db3 analysis filters via pywt.Wavelet('db3').
+
+- Pick dec_lo (low‑pass) or dec_hi (high‑pass) as your 1D vector.
+
+- Build a 2D separable kernel with np.outer.
+
+- Pad/reshape to match your framework’s Conv2D shape, then initialise your layer with those fixed weights.
+
+That’s all there is to it! You can repeat the same steps for any other wavelet family and order (e.g. db4, sym2, etc.).
 
