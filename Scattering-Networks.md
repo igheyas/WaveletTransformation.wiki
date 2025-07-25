@@ -67,7 +67,54 @@ If you built a custom "scattering-inspired" CNN like your example (mixing famili
 Cons: Less flexible than CNNs for wild variations. Your mixed approach might add flexibility but complicate things (e.g., harder to ensure stability).
 Tools like MATLAB's Wavelet Toolbox or Python's Kymatio library implement standard scattering with one mother wavelet (e.g., Morlet by default).
 
-If you want, I can sketch a simple code example (e.g., using Kymatio to show a real scattering network) or dive into math/details for a specific wavelet family! Just say the word.
+# Scattering Network
+Scattering networks are like wavelets + deep learning — but fully hand-designed. Let's build up the idea step by step, super clearly. 🧠🌊🤖
+
+✅ Step 1: What's the goal?
+Scattering networks extract stable features from signals or images — using wavelets, not learned filters.
+
+Think of them as:
+
+Like CNNs (convolutional neural nets)
+
+But with fixed filters (wavelets), not trained weights
+
+Great for texture, audio, image patterns
+
+✅ Step 2: Main ingredients
+A scattering transform builds features in layers, just like a CNN.
+
+Each layer does:
+
+Wavelet transform → captures local variations
+
+Modulus → takes the absolute value to keep energy
+
+Averaging → smooths out noise and small shifts
 
 
+<img width="1216" height="776" alt="image" src="https://github.com/user-attachments/assets/68ee5da4-9fb9-473e-a05f-d66367436966" />
+<img width="1566" height="836" alt="image" src="https://github.com/user-attachments/assets/94fbd27e-2f1c-4277-ba3c-f01a80814846" />
+
+<img width="1198" height="560" alt="image" src="https://github.com/user-attachments/assets/d7526972-d941-452e-828f-066ab9d57c68" />
+
+```text
+[2, 3] → (2×1 + 3×(–1)) = -1  
+[3, 4] → (3×1 + 4×(–1)) = -1  
+[4, 5] → (4×1 + 5×(–1)) = -1
+
+```
+
+<img width="1280" height="712" alt="image" src="https://github.com/user-attachments/assets/c913261e-93ea-4939-91f8-e3bde3846094" />
+
+<img width="1136" height="508" alt="image" src="https://github.com/user-attachments/assets/24da0cb8-11b9-478e-b739-1287c3193bd6" />
+
+```text
+[1, 1] → (1×½ + 1×½) = 1  
+[1, 1] → (1×½ + 1×½) = 1
+
+```
+<img width="1238" height="752" alt="image" src="https://github.com/user-attachments/assets/be3e50ba-e37f-4c89-98a6-e9aefe4689ba" />
+<img width="1604" height="1006" alt="image" src="https://github.com/user-attachments/assets/840d0337-e10a-4662-be00-cb0fa9cca0c5" />
+<img width="1166" height="544" alt="image" src="https://github.com/user-attachments/assets/d79863b5-1192-4817-8aa7-0fa90c3800b2" />
 
