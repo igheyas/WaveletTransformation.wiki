@@ -213,3 +213,87 @@ print("2×2 averaged kernel:\n", filt2x2_avg)
 - If you want to approximate a longer wavelet with a shorter kernel, you’ll always trade fidelity for size.
 
 Pick the approach (decimation, averaging, or simply switching to a 2‑tap wavelet) that best matches your application’s accuracy vs. performance needs.
+
+---
+Yes—wavelet transforms can be used to give your CNN richer, multiscale feature maps in a couple of ways:
+
+1. Precompute wavelet subbands as input channels
+<img width="1234" height="494" alt="image" src="https://github.com/user-attachments/assets/695c3b38-b55d-448a-8df9-13d10f506f53" />
+
+```python
+import numpy as np
+import pywt
+from tensorflow.keras import layers, models
+
+def make_wavelet_channels(img, wavelet='db1', levels=2):
+    # img: H×W grayscale float32 array
+    coeffs = pywt.wavedec2(img, wavelet, level=levels, mode='periodization')
+    cA, details = coeffs[0], coeffs[1:]
+    # collect channels
+    chs = [cA]
+    for (cH, cV, cD) in details:
+        chs += [cH, cV, cD]
+    # resize all bands to the same H×W via up/down‐sampling
+    chs_up = [pywt.resize(c, img.shape) if c.shape!=img.shape else c
+              for c in chs]
+    return np.stack(chs_up, axis=-1)  # shape (H,W,1+3*levels)
+
+# load a single image I of shape (H,W)
+X_wave = make_wavelet_channels(I, wavelet='db2', levels=2)
+
+# build a simple CNN that ingests 7 channels (1 + 3*2)
+model = models.Sequential([
+    layers.Input((H, W, X_wave.shape[-1])),
+    layers.Conv2D(32, 3, activation='relu'),
+    layers.MaxPool2D(),
+    layers.Conv2D(64, 3, activation='relu'),
+    layers.GlobalAvgPool2D(),
+    layers.Dense(num_classes, activation='softmax')
+])
+
+# compile & train as usual
+model.compile('adam', 'sparse_categorical_crossentropy', ['accuracy'])
+model.fit(X_wave[None], y[None], epochs=10)
+
+```
+
+```python
+import numpy as np
+import pywt
+from tensorflow.keras import layers, models
+
+def make_wavelet_channels(img, wavelet='db1', levels=2):
+    # img: H×W grayscale float32 array
+    coeffs = pywt.wavedec2(img, wavelet, level=levels, mode='periodization')
+    cA, details = coeffs[0], coeffs[1:]
+    # collect channels
+    chs = [cA]
+    for (cH, cV, cD) in details:
+        chs += [cH, cV, cD]
+    # resize all bands to the same H×W via up/down‐sampling
+    chs_up = [pywt.resize(c, img.shape) if c.shape!=img.shape else c
+              for c in chs]
+    return np.stack(chs_up, axis=-1)  # shape (H,W,1+3*levels)
+
+# load a single image I of shape (H,W)
+X_wave = make_wavelet_channels(I, wavelet='db2', levels=2)
+
+# build a simple CNN that ingests 7 channels (1 + 3*2)
+model = models.Sequential([
+    layers.Input((H, W, X_wave.shape[-1])),
+    layers.Conv2D(32, 3, activation='relu'),
+    layers.MaxPool2D(),
+    layers.Conv2D(64, 3, activation='relu'),
+    layers.GlobalAvgPool2D(),
+    layers.Dense(num_classes, activation='softmax')
+])
+
+# compile & train as usual
+model.compile('adam', 'sparse_categorical_crossentropy', ['accuracy'])
+model.fit(X_wave[None], y[None], epochs=10)
+
+
+```
+
+2. Use fixed wavelet filters in the first convolutional layer
+You can initialize the first Conv2D layer’s kernels to be 2D wavelet filters (e.g. Haar, Daubechies) and then freeze them:
