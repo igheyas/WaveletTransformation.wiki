@@ -643,3 +643,4 @@ Reconstruction SNR: 309.42 dB
 
 
 
+<img width="1468" height="844" alt="image" src="https://github.com/user-attachments/assets/7fc00829-bbb8-4a07-81d5-441dbd03680e" />
