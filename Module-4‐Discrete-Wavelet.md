@@ -239,6 +239,8 @@ print(f"\nTotal number of DWT coefficients: {total_coeffs}")
 # Orthogonal vs. Biorthogonal Wavelets
 <img width="1588" height="304" alt="image" src="https://github.com/user-attachments/assets/981a4eca-08eb-4400-9fa7-a176d822266b" />
 <img width="1446" height="982" alt="image" src="https://github.com/user-attachments/assets/db815956-5749-4036-ae00-59be0d30fe2b" />
-<img width="1630" height="836" alt="image" src="https://github.com/user-attachments/assets/a1cdb832-b83c-4919-a2e0-197aa0347a2f" />
+<img width="1630" height="836" alt="image" src="https://github.com/user-attachments/assets/a1cdb832-b83c-4919-a2e0-197aa0347a2f" /> 
 <img width="1402" height="812" alt="image" src="https://github.com/user-attachments/assets/9e52aed5-3b5d-461d-b08b-b6ceb6a581ed" />
 <img width="1692" height="784" alt="image" src="https://github.com/user-attachments/assets/2a3c4776-06c1-44c5-ac31-4d4da36a51b0" />
+
+[Future Works](Future Work)
