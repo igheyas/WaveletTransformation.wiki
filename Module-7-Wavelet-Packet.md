@@ -184,4 +184,30 @@ lower cost means "better" for keeping in the final wavelet packet basis.
 <img width="1350" height="522" alt="image" src="https://github.com/user-attachments/assets/40240496-d6a7-4702-8db3-919b62cfee92" />
 <img width="1474" height="630" alt="image" src="https://github.com/user-attachments/assets/9d611e6b-d959-419e-9f9b-31c3c5f25fc5" />
 
+---
+🔧 What is the Lifting Scheme?
+The lifting scheme is a simple, efficient way to build wavelet transforms — without complex filters.
 
+It breaks the transform into 3 small steps:
+👉 Split – Predict – Update
+
+And it helps you do:
+
+Faster computation
+
+Less memory use
+
+Custom wavelets (like CDF 5/3 for JPEG-2000)
+
+
+<img width="936" height="808" alt="image" src="https://github.com/user-attachments/assets/e92822c9-133a-4146-8fed-54120c6f625d" />
+
+<img width="1262" height="830" alt="image" src="https://github.com/user-attachments/assets/d65a97c5-3b3e-4c27-abda-54af60df5cb5" />
+<img width="1288" height="842" alt="image" src="https://github.com/user-attachments/assets/4ac1dfbb-3136-4564-8811-dcb879915fe0" />
+<img width="1456" height="824" alt="image" src="https://github.com/user-attachments/assets/cc3771bc-64d7-49f2-82ba-b25672a106fc" />
+
+🎯 Why is this powerful?
+✅ It's fast — just adds, subtracts, multiplies
+✅ It works in-place (less memory)
+✅ It's invertible — you can go back exactly
+✅ It’s the foundation for JPEG-2000 lossless compression
