@@ -183,3 +183,5 @@ lower cost means "better" for keeping in the final wavelet packet basis.
 <img width="1414" height="766" alt="image" src="https://github.com/user-attachments/assets/389c71cb-8a00-4603-9ded-28a84ee5e1c6" />
 <img width="1350" height="522" alt="image" src="https://github.com/user-attachments/assets/40240496-d6a7-4702-8db3-919b62cfee92" />
 <img width="1474" height="630" alt="image" src="https://github.com/user-attachments/assets/9d611e6b-d959-419e-9f9b-31c3c5f25fc5" />
+
+
