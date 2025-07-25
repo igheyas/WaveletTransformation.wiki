@@ -202,6 +202,8 @@ print("Averaged taps:", lp2_avg)
 # build 2×2 kernel
 filt2x2_avg = np.outer(lp2_avg, lp2_avg)
 print("2×2 averaged kernel:\n", filt2x2_avg)
+```
+
 
 ### Caveat
 - Both methods alter the wavelet’s pass‑band characteristics heavily.
@@ -211,4 +213,3 @@ print("2×2 averaged kernel:\n", filt2x2_avg)
 - If you want to approximate a longer wavelet with a shorter kernel, you’ll always trade fidelity for size.
 
 Pick the approach (decimation, averaging, or simply switching to a 2‑tap wavelet) that best matches your application’s accuracy vs. performance needs.
-```
