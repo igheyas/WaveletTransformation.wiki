@@ -18,6 +18,6 @@ Welcome to the WaveletTransformation wiki!
 
 [Week 8: Signal Denoising & Compression](https://github.com/igheyas/WaveletTransformation/wiki/Signal-Denoising-and-Compression)
 
-Week 9: 2D Wavelets & Image Processing
+[Week 9: 2D Wavelets & Image Processing](https://github.com/igheyas/WaveletTransformation/wiki/Wavelet-and-Image-Processing)
 
 Week 10: Advanced Topics & Research Frontiers
