@@ -164,3 +164,51 @@ print("2D low‑pass kernel shape:", filt2d.shape)
 
 That’s all there is to it! You can repeat the same steps for any other wavelet family and order (e.g. db4, sym2, etc.).
 
+---
+You can’t just “reshape” a 6×6 Daubechies‑3 kernel into 2×2 without changing its frequency response — but you can approximate or down‑sample it to a 2‑tap filter, and then build a 2×2 separable kernel. Here are two simple strategies:
+
+1) Decimation (straight subsampling)
+Pick every 3rd coefficient of the 1D low‑pass filter to get 2 taps:
+
+```python
+import pywt, numpy as np
+
+# 1D db3 low‑pass
+w  = pywt.Wavelet('db3')
+lp = np.array(w.dec_lo, dtype=np.float32)     # length = 6
+
+# subsample: take taps at positions 0 and 3
+lp2 = lp[::3]                                 # [lp[0], lp[3]] → length 2
+print("Subsampled taps:", lp2)
+
+# make 2×2 separable kernel
+filt2x2 = np.outer(lp2, lp2)
+print("2×2 kernel:\n", filt2x2)
+
+```
+
+This gives a very crude approximation of db3, since you’re only keeping two of its six coefficients.
+
+2) Grouped averaging
+Average the 6 taps in two groups of three, preserving a bit more of the original shape:
+
+```python
+# group into [0:3] and [3:6], then mean‑pool
+g1 = lp[0:3].mean()
+g2 = lp[3:6].mean()
+lp2_avg = np.array([g1, g2], dtype=np.float32)
+print("Averaged taps:", lp2_avg)
+
+# build 2×2 kernel
+filt2x2_avg = np.outer(lp2_avg, lp2_avg)
+print("2×2 averaged kernel:\n", filt2x2_avg)
+
+### Caveat
+- Both methods alter the wavelet’s pass‑band characteristics heavily.
+
+- If you truly need a 2×2 low‑pass filter, the canonical choice is Haar (db1), whose dec_lo is already length 2.
+
+- If you want to approximate a longer wavelet with a shorter kernel, you’ll always trade fidelity for size.
+
+Pick the approach (decimation, averaging, or simply switching to a 2‑tap wavelet) that best matches your application’s accuracy vs. performance needs.
+```
