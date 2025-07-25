@@ -16,7 +16,7 @@ Welcome to the WaveletTransformation wiki!
 
 [Week 7: Wavelet Packets & Lifting Scheme](https://github.com/igheyas/WaveletTransformation/wiki/Module-7-Wavelet-Packet)
 
-Week 8: Signal Denoising & Compression
+[Week 8: Signal Denoising & Compression](https://github.com/igheyas/WaveletTransformation/wiki/Signal-Denoising-and-Compression)
 
 Week 9: 2D Wavelets & Image Processing
 
