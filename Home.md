@@ -23,3 +23,5 @@ Welcome to the WaveletTransformation wiki!
 [Scattering Networks](https://github.com/igheyas/WaveletTransformation/wiki/Scattering-Networks)
 
 Week 10: Advanced Topics & Research Frontiers
+
+[Wavelet Google](https://github.com/igheyas/WaveletTransformation/wiki/Wavelet-Google)
