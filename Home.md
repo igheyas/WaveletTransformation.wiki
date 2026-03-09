@@ -1,3 +1,6 @@
+[Wavelet Cl]()
+
+
 Welcome to the WaveletTransformation wiki!
 
 📑 Table of Contents
