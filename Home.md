@@ -1,6 +1,9 @@
 [Wavelet Cl](https://github.com/igheyas/WaveletTransformation/wiki/Wavelet-CL)
 
 
+[Multi-Resolution Analysis]()
+
+
 Welcome to the WaveletTransformation wiki!
 
 📑 Table of Contents
