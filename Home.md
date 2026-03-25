@@ -1,7 +1,7 @@
 [Wavelet Cl](https://github.com/igheyas/WaveletTransformation/wiki/Wavelet-CL)
 
 
-[Multi-Resolution Analysis]()
+[Multi-Resolution Analysis](https://github.com/igheyas/WaveletTransformation/wiki/MRA)
 
 
 Welcome to the WaveletTransformation wiki!
