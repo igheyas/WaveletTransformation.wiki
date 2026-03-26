@@ -3,6 +3,8 @@
 
 [Multi-Resolution Analysis](https://github.com/igheyas/WaveletTransformation/wiki/MRA)
 
+[Wavelet Families](https://github.com/igheyas/WaveletTransformation/wiki/Wavelet-Families)
+
 
 Welcome to the WaveletTransformation wiki!
 
